@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Истории — из которых сочиняется счастливое детство</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #f5f0eb 0%, #ede5de 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .title-section {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .app-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #2c2416;
+      margin: 0 0 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .app-subtitle {
+      font-size: 14px;
+      color: #8b7d73;
+      margin: 0;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .page {
+      background: white;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(44, 36, 22, 0.15), 0 0 0 1px rgba(44, 36, 22, 0.05);
+      padding: 60px 50px;
+      min-height: 650px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      animation: pageEnter 0.5s ease-out;
+      margin-bottom: 40px;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      text-align: center;
+    }
+
+    .empty-state p {
+      font-size: 18px;
+      color: #8b7d73;
+      margin-bottom: 20px;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(212, 204, 196, 0.3), transparent);
+    }
+
+    .story-number {
+      font-size: 12px;
+      color: #b8a89d;
+      margin-bottom: 24px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .story-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 16px;
+      color: #b8a89d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-text {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #2c2416;
+      flex: 1;
+      margin: 0 0 30px;
+    }
+
+    .story-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      padding-top: 24px;
+      border-top: 1px solid rgba(212, 204, 196, 0.4);
+    }
+
+    .action-btn {
+      padding: 12px 24px;
+      border: 1px solid #d4ccc4;
+      background: white;
+      color: #8b7d73;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn:hover {
+      background: #f8f5f0;
+      border-color: #b8a89d;
+      color: #2c2416;
+    }
+
+    .like-btn {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .like-btn.liked {
+      color: #d4937b;
+      border-color: #d4937b;
+      background: rgba(212, 147, 123, 0.05);
+    }
+
+    .nav-section {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 13px 28px;
+      border: 1.5px solid #2c2416;
+      background: white;
+      color: #2c2416;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .nav-btn:hover {
+      background: #2c2416;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .nav-btn.active {
+      background: #2c2416;
+      color: white;
+    }
+
+    .surprise {
+      background: linear-gradient(135deg, #c9b8a8 0%, #b8a89d 100%);
+      border-color: transparent;
+      color: white;
+    }
+
+    .surprise:hover {
+      background: linear-gradient(135deg, #b8a89d 0%, #a8988d 100%);
+    }
+
+    .counter {
+      text-align: center;
+      font-size: 14px;
+      color: #8b7d73;
+      font-weight: 500;
+      padding: 20px;
+      background: rgba(212, 147, 123, 0.05);
+      border-radius: 4px;
+      min-height: 20px;
+    }
+
+    svg { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title-section">
+      <h1 class="app-title">Истории</h1>
+      <p class="app-subtitle">из которых сочиняется счастливое детство</p>
+      <p class="app-subtitle">inspired by @varyavedeneeva</p>
+    </div>
+
+    <div class="page">
+      <div id="mainContent">
+        <div class="story-number" id="storyNum">ИСТОРИЯ № 1 / 56</div>
+        
+        <div class="story-icon" id="iconContainer">
+          <svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M11 2C6.04 4.42 3 9.36 3 15c0 7.18 5.82 13 13 13 4.42 0 8.35-2.17 10.77-5.5M28 2c-.5 3.5-2 7-4.5 9.5-2.5 2.5-6 4-9.5 4.5"/>
+          </svg>
+        </div>
+
+        <p class="story-text" id="storyText">Я случайно вышла замуж за выдумщика традиций и добрых воспоминаний. Учит Сашу ловить луну рукой и класть в карман. Саша теперь ходит везде и где видит Луну, кладет её в карман.</p>
+
+        <div class="story-actions">
+          <button class="action-btn like-btn" id="likeBtn" title="Добавить в избранное">
+            <span id="heartIcon">♡</span>
+          </button>
+          <button class="action-btn" id="downloadBtn" title="Скачать как изображение">
+            ↓ Скачать
+          </button>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <p>Пока нет избранных историй</p>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <button class="nav-btn" id="prevBtn">← НАЗАД</button>
+      <button class="nav-btn surprise" id="surpriseBtn">✨ СЮРПРИЗ</button>
+      <button class="nav-btn" id="nextBtn">ВПЕРЁД →</button>
+      <button class="nav-btn" id="favoritesBtn">♥ ИЗБРАННОЕ</button>
+    </div>
+
+    <div class="counter" id="counter">♥ 0 историй в избранном</div>
+    <div class="counter">made by @olyagubina</div>
+  </div>
+
+  <script>
+    const allStories = [
+      "Я случайно вышла замуж за выдумщика традиций и добрых воспоминаний. Учит Сашу ловить луну рукой и класть в карман. Саша теперь ходит везде и где видит Луну, кладет её в карман.",
+      "А мы договорились, если нет возможности вслух сказать «я тебя люблю» сжимаем два раза ладонь. Хоп-хоп=я тебя люблю) Всегда выручает, когда людно, шумно или страшно. Или поссорились. Но жмякнул руку и всем стало хорошо на душе)",
+      "Если вдруг что-то не получилось или отреагировали не так, то переигрываем с дочкой заново ситуацию. Во взрослую жизнь это тоже забрала",
+      "Когда была маленькой, и мы с папой вместе возвращались на автобусе из гаража, мы всегда считали машины у которых был сзади дворник на стекле. И кто больше насчитал, тот победил. В детстве не так много было таких машин и я до сих пор когда езжу в транспорте, про себя считаю",
+      "Когда старший сын тяжело учился оставаться в садике, я собирала ему свои поцелуи в его ладошку с собой и говорила, что они будут греть его весь день, пока я не приду - нужно только приложить ручку к щёчке. До первого класса эта традиция оставалась с нами",
+      "Мы с дедушкой искали в парке у дома троллей и гномов под корнями тополей, когда их срубали и из пней появлялись тонкие ветки – деда говорил, что это тролли гневаются. А ещё в нашем парке росло толстое дерево фей с большим дуплом. Это была касса, куда мы платили феями листьями за хорошую погоду",
+      "На моей луне живет баскетболист и мои самые близкие друзья его тоже видят",
+      "Мы делаем домашние спектакли! Сын, средний ребенок, после нового года теперь постоянно говорит - папа волк, мама дед морозы, а мы зайцы!",
+      "Бабушка водила гулять в соседний парк и там были люки в кустах спрятаны. Мы на них вставали и это были порталы в другие миры, которые мы стоя там и сочиняли. Путешествовали во времени и пространстве.",
+      "Просмотрю идеи. Я такая же мама-невыдумщица. У меня все по-взрослому, надо учиться и ловить себя на мысли создавать магию",
+      "А мы уже два года с мужем по очереди каждую ночь рассказываем сказки про капитана. Ни одной ночи без них. Капитан уже исколесил весь свет, обосновался в деревне, стал пожарным, мастером, полицейским, спасателем.",
+      "А я сама в детстве придумала похожую историю с салютами: Мы ходили смотреть салют на мост. Так вот я мысленно ловила разноцветные огоньки и складывала в выдуманный мешочек, а потом приходя домой ела эти вкусные мелкие конфетки",
+      "Мы с бабушкой ловили «негу», лёжа на дачном топчане у дома.Нега — это такое особенное время, когда не холодно и не жарко, а в самый раз, будто сама погода обнимает тебя мягко и тихо.",
+      "У меня не было никаких добрых воспоминаний о нашей с родителями связи, но я сейчас придумываю их для сына и сама себя очень вылечиваю этим. Для расслабления сына перед сном я говорю: кажется потеряли косточки, нужно посчитать все ли на месте.",
+      "Еще вспомнила, что когда мы были маленькими, дедушка заставлял дорожные знаки светиться. Много лет спустя я узнала, что он их просто дальным светом подсвечивал, но в детстве это было чистой магией.",
+      "Папа водил меня из садика и говорил, что луна идет с нами — смотри, мы дошли до дома и она тоже.",
+      "Мой дедушка высадил яблоньки в палисаднике возле дома на рождение каждого из внуков и внучек. Их давно нет и квартира продана, а я, проезжая мимо, всегда смотрю как там уже взрослые деревца",
+      "У нас за ушами растют гумиберхен, резиновые медведи мармеладки :) нужно хорошо присмотреться к уху, хорошенько потереть и собрать урожай",
+      "Мы посылаем друг другу воздушные поцелуи, надо поймать его и положить в карман. Была забавная ситуация в автобусе. Сзади сидел дед и он перехватил мой поцелуй и положил в карман",
+      "В моем кармашке на груди живет маленький гномик, который бережет драгоценные детские слезинки. Когда малыш плачет, я собираю слезки для гномика и кладу в карман. Старшей уже 10 лет - иногда она так собирает слезки у младшей.",
+      "Когда температура вдруг или простуда, то мы её берём, запаковываем в ящик деревянный и сажаем на корабль, чтобы она уплыла от нас в далекие жаркие дали",
+      "9 месяцев назад, когда сыну исполнился 1 года, мы листали книгу и он начал использовать слово дай очень эмоционально. Я пальцами взял клубнику со страниц и дал ему. Теперь со всех страниц мы кормим друг друга едой.",
+      "Мы ловим руками сон с дежурной фразой «хаап», глядя в окно на вышку котельной. Если красные фонарики горят - гномы раздают сон, как вайфай",
+      "За неделю до нового года между делом (особенно когда суета сует и нигде не успеваем) останавливаться и спрашивать «слышишь?». И все мы слышим - чудо близко❤️",
+      "А еще вспомнила магию, которую я не создавала, но она генетически передалась. Я когда маленькая прищурив глаза, лучи от фонарей доходили до меня. И я питалась их светом. А потом мой сын рассказал по дороге о таком же своем секрете",
+      "Когда ударялась в детстве, то мама говорила: у кошечки заболи, у зайчика забрали, а у Нади пусть пройдет. Позже я выбирала страшных типо пауков",
+      "Папа в детстве, балуя меня конфетами, прятал их в ладонь, просил закрыть глаза, а потом дуть на кулак с конфетой. Было волшебно",
+      "Я читаю письмо - лавровый лист из рагу. Я придумываю текст, присматриваюсь в лист. Сын присылает фото листочка: мама, прочитай письмо",
+      "Мы с детьми готовим волшебный сонный крем перед сном. В ладошку можно добавить: сто тысяч поцелуев, килограмм радуги, 12 лучших снов",
+      "Когда нужно найти парковку, прошу детей организовать это. Они скрещивают пальцы и говорят заклинания. Парковка всегда находится.",
+      "Бабушка, готовя пельмени или вареники, всегда делала несколько с сюрпризом. Иногда с перцем. А если ели суп, проверяли дырявая ли ложка",
+      "Мы на даче с бабулей каждое утро выходили на веранду и приветствовали солнышко",
+      "Утром будить и не узнавать, проверять «каверзными» вопросами, точно ли моя дочка, а то выросла так за ночь:)",
+      "Моя старшая сестра ночью подкладывала подарочки под подушку. Я с утра с нетерпением запускала туда руки и искала, что от гномика",
+      "Мой папа научил меня загадывать желания, когда мимо проезжала машина с тремя одинаковыми цифрами в номере. До сих пор обращаю внимание на номера и загадываю",
+      "Папа гладил меня по голове перед сном и приговаривал: когда маленьких девчонок гладят по головке, они становятся умными и добрыми",
+      "Дочке 3,5 года, и с приходом тепла мы стали гулять на длинные дистанции и вести разговоры. Часто после наступления темноты ищем звезды и считаем их",
+      "На 1 декабря делаем белый завтрак или ужин — отмечаем начало зимы и все продукты на столе — белые.",
+      "Я сама читаю детям по лавровому листу, это письма Деда Мороза - круглый год, достаю из супа и рассказываю, что написано",
+      "На исходе каждого лета мы с ба и де поздно ночью на даче разжигали прощальный костер. Смотрели как всполохи пламени озаряют звёздное августовское небо",
+      "На 1-е сентября мама незаметно в мой портфель прятала игрушку. Как правило, небольшие куклы.",
+      "я росла в сибири, там очень хорошо видно звезды. каждый раз, когда мы вечером шли домой, отчим подарил мне самую яркую звезду на небе. и каждый раз, смотря на небо и видя самую яркую звезду, я говорю, что эта - моя и вспоминаю его вот уже 25 лет",
+      "Мы лежим с папой на огромном поле, смотрим в небо на облака и играем в игру: на что похоже это облако. Папа рассказывает про космос",
+      "Моя дочка всегда здоровается с луной и останавливается, чтобы с ней поговорить и рассказать, как прошел день",
+      "Мой дедушка готовил и приносил мне в кровать волшебное блюдо - тарталетки! Казалось нечто самое вкусное, особенное и придуманное только для меня",
+      "Наверное многие спасали ежиков когда они нарисованы внутри тарелки, и ты должен съесть суп чтобы им не утонуть. До сих пор спасаю.",
+      "Из детства помню живя на даче с бабушкой и братом - мы не ложились спать, пока не сыграем в дурака. Лежали и смотрели на звезды. Считали падающие.",
+      "Когда была больна, то папа приходил с работы и проносил мне копченую куриную ножку прям в постель. И я будто каким-то чудом сразу выздоравливала",
+      "У нас на кухне банка счастливых моментов. Собираем весь год happy moments - прыгали под дождем, заказали пиццу в парке, пекли печенье. 31 декабря читаем и вспоминаем год",
+      "У нее была огромная коробка со специями, эфирными маслами, палочками, и каждый раз перед сном втирали в ладошки и говорили свои ощущения.",
+      "Я вдохновилась историей из книги Поцелуй в ладошке. На прощание целовала его ладошки, а он быстро-быстро прятал поцелуи по карманам. До 12 лет делали так. Теперь он делает со своей сестричкой",
+      "Перед сном свечку зажигать и благодарить, вспоминает все хорошее за день. Потом задувает свечку и говорит, о чем мечтает",
+      "1 января папа с братом и сестрой будили меня фокусами с конфетами. Папа кидал конфеты в колпак. На Пасху была битва с яйцами прямо в кровати.",
+      "Папа прятал под футболку что-нибудь, выглядывал из-за двери и говорил: почеши живот. Смеялся и вываливались сладости. Это воспоминание бережно храню",
+      "Нам когда какие-то моменты нравятся и хотим запомнить, я предлагаю девочкам моргнуть два раза чтобы сфотографировать момент. Теперь вчетвером моргаем"
+    ];
+
+    // Уникальная иконка для каждой истории (56 разных иконок)
+    const icons = [
+      'M11 2C6.04 4.42 3 9.36 3 15c0 7.18 5.82 13 13 13 4.42 0 8.35-2.17 10.77-5.5M28 2c-.5 3.5-2 7-4.5 9.5-2.5 2.5-6 4-9.5 4.5', // 1. Луна в кармане
+      'M4 3h14v26H4V3zM18 3h14v26H18V3zM4 3v26h14V3H4zM8 8h6M8 13h6', // 2. Книга
+      'M2 8h28M2 16h28M2 24h28M6 2v28M26 2v28', // 3. Сетка переигрывания
+      'M6 12h20M8 8h16M10 16h12M4 6h24', // 4. Машина с дворником
+      'M16 2c0 0-6 8-6 14c0 3.31 2.69 6 6 6s6-2.69 6-6c0-6-6-14-6-14z', // 5. Гномик
+      'M12 2l8 14h-4v12h-8v-12h-4zM16 6v4', // 6. Дерево фей
+      'M8 4l16 20M24 4l-16 20M8 12h16', // 7. Луна-крест
+      'M4 8h8v8H4zM20 8h8v8h-8zM2 20h28v2H2zM8 4h16M12 2v2M20 2v2', // 8. Маска театра
+      'M2 16h28M4 8l10 16M18 8l10 16M10 10v12M22 10v12', // 9. Портал-линии
+      'M16 4l12 8v12H4v-12zM16 4v8M8 8v8M24 8v8', // 10. Книга открытая
+      'M2 6h28v2H2zM4 8h24v18H4zM8 10h16M8 16h16M8 22h16', // 11. Истории-главы
+      'M12 4l8 12h-4v10h-8v-10h-4zM16 6v4', // 12. Салют фейерверк
+      'M10 14h12l2 4h-16zM8 12h16v6H8zM14 18v4M18 18v4', // 13. Лампочка идеи
+      'M8 8h16v16H8zM12 12h8v8h-8zM8 8v-2h16v2', // 14. Квадрат с полосками
+      'M16 2c6 0 12 4 14 10 0 0-2 8-14 14-12-6-14-14-14-14 2-6 8-10 14-10z', // 15. Сердце
+      'M6 10h20v12H6zM10 10v-2h12v2M12 22h8M10 16h1M21 16h1M10 12h1M21 12h1', // 16. Дом-семья
+      'M8 4h16v20H8zM12 4l4-2 4 2M10 10h12M10 16h12', // 17. Окно-луна в нём
+      'M2 8l14 12 14-12M6 12l10 8 10-8M4 16l12 10 12-10', // 18. Деревья-треугольники
+      'M8 14h16M10 10h12M12 6h8M14 2h4M6 18h20', // 19. Ухо-медведь
+      'M8 6l8 12 8-12M8 8l8 10 8-10M8 10l8 8 8-8M8 12l8 6 8-6M8 14l8 4 8-4', // 20. Поцелуй-волны
+      'M12 2h8v28h-8zM10 6h12M10 12h12M10 18h12M10 24h12', // 21. Гномик в кармане
+      'M16 4c6 0 10 4 10 10 0 6-4 10-10 10S6 20 6 14c0-6 4-10 10-10zM12 12h8M14 16h4', // 22. Коробка на корабле
+      'M2 18h28M4 14h24v10H4zM8 8h4M8 4h4M20 4h4M20 8h4', // 23. Комментарии-письма
+      'M10 8h12v14H10zM12 12h8M12 16h8M12 20h6', // 24. Книга-ребёнок
+      'M16 2l8 12h-4v12h-8v-12h-4zM14 10h4v2h-4zM14 16h4v2h-4z', // 25. Сон-сонный крем
+      'M8 4l12 20 12-20M20 8h-16M22 12h-12M24 16h-8', // 26. Лучи-фонари
+      'M12 10h8v12h-8zM10 8h12M14 4h4M10 22h12', // 27. Болезнь-коробка
+      'M6 12h20l2 8H4zM8 12v-4h4v4M20 12v-4h4v4M10 20h12', // 28. Конфета-фокус
+      'M8 10h16v12H8zM16 8v2M12 14h8M12 18h6', // 29. Листок-письмо
+      'M10 8h12v14H10zM12 12h4v2h-4zM12 16h8M12 20h4', // 30. Крем-ладошка
+      'M14 8h4v16h-4zM10 12h12M10 16h12', // 31. Парковка
+      'M8 10h16v12H8zM10 8h14v2h-2v8h2v2H8v-2h2v-8H8zM12 14h8', // 32. Пельмени-сюрприз
+      'M8 6h16v16H8zM12 10h8v8h-8zM16 12v4', // 33. Веранда-солнце
+      'M6 12l8-6 8 6-2 10h-12zM12 8h8M14 10v8M18 10v8', // 34. Подушка-подарок
+      'M4 18h24M6 6l8 8 8-8M6 10l8 8 8-8M6 14l8 8 8-8', // 35. Номер машины
+      'M14 4h4v20h-4zM10 12h12M10 16h12', // 36. Голова-поглаживание
+      'M16 2c8 0 14 6 14 14S24 30 16 30 2 24 2 16 8 2 16 2zM12 12h8M12 20h8', // 37. Звезда-небо
+      'M2 16h28M4 8l6 16M8 8l6 16M18 8l6 16M22 8l6 16M6 10v12M14 10v12M18 10v12M26 10v12', // 38. Огни фейерверка
+      'M8 6h16v18H8zM12 4h8v2h-8zM10 12h12M10 18h8', // 39. Школа-портфель
+      'M6 10h20v12H6zM10 16h2v8h2v-8h2v8h2v-8h2v8h2v-8h2M10 10v-4M20 10v-4', // 40. Облака-поле
+      'M16 2c6 0 12 4 12 10 0 6-3 8-8 12-5-4-8-6-8-12 0-6 6-10 12-10zM14 6h4M12 10h8M16 14h4', // 41. Луна-разговор
+      'M10 6h12v18H10zM12 8h8M12 14h8M12 18h6', // 42. Тарталетка
+      'M8 12h16l-2 8H10zM10 10h12M6 18h20', // 43. Тарелка-ежик
+      'M4 16h24M6 8l6 16M10 8l6 16M14 8l6 16M18 8l6 16M22 8l6 16M26 8l6 16', // 44. Звёзды-дурак
+      'M14 4h4v20h-4zM10 12h12M10 18h8', // 45. Ножка-здоровье
+      'M8 4h16v20H8zM10 6h14M10 12h14M10 18h10', // 46. Банка-счастливые моменты
+      'M2 16h28M4 12h4v8H4zM10 12h4v8h-4zM16 12h4v8h-4zM22 12h4v8h-4zM26 12h4v8h-4z', // 47. Коробка-специи
+      'M12 6h8v18h-8zM10 10h12M10 16h12M10 22h8', // 48. Ладошка-поцелуй
+      'M8 8h16v14H8zM12 6h8v2h-8zM14 12h4M16 16h4', // 49. Свеча-молитва
+      'M8 10h16l2 6H6zM10 8h12M8 16h16M10 18h4M16 18h4', // 50. Конфета-фокус-колпак
+      'M16 4l10 14H6zM16 8l6 8h-12zM14 14h4M16 18h4', // 51. Живот-щекотка
+      'M8 10h16v12H8zM10 8h14v2h-14zM12 14h8M12 18h6', // 52. Момент
+      'M8 10h16v12H8zM10 8h14v2h-14zM12 14h8M12 18h6', // 53. Повтор момента
+      'M8 10h16v12H8zM10 8h14v2h-14zM12 14h8M12 18h6', // 54. Моргание
+      'M12 6h8v18h-8zM10 10h12M10 16h12M10 22h8', // 55. Фото-момент
+      'M8 8h16v16H8zM12 12h8v8h-8zM8 8v-2h16v2' // 56. Итоговая иконка
+    ];
+
+    let currentIndex = 0;
+    let likes = new Set(JSON.parse(localStorage.getItem('likedStories') || '[]'));
+    let favoriteMode = false;
+
+    function getCurrentStories() {
+      return favoriteMode ? Array.from(likes).map(idx => allStories[idx]) : allStories;
+    }
+
+    function updateUI() {
+      const stories = getCurrentStories();
+      
+      if (stories.length === 0 && favoriteMode) {
+        document.getElementById('mainContent').style.display = 'none';
+        document.getElementById('emptyState').style.display = 'flex';
+        return;
+      }
+
+      document.getElementById('mainContent').style.display = 'flex';
+      document.getElementById('mainContent').style.flexDirection = 'column';
+      document.getElementById('emptyState').style.display = 'none';
+
+      const story = stories[currentIndex];
+      const storyIndex = favoriteMode ? Array.from(likes)[currentIndex] : currentIndex;
+      const iconPath = icons[storyIndex];
+      
+      document.getElementById('storyText').textContent = story;
+      document.getElementById('storyNum').textContent = `ИСТОРИЯ № ${storyIndex + 1} / ${allStories.length}`;
+      document.getElementById('iconContainer').innerHTML = `
+        <svg width="48" height="48" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="${iconPath}"/>
+        </svg>
+      `;
+      
+      const isLiked = likes.has(storyIndex);
+      document.getElementById('likeBtn').classList.toggle('liked', isLiked);
+      document.getElementById('heartIcon').textContent = isLiked ? '♥' : '♡';
+      
+      document.getElementById('counter').textContent = likes.size > 0 ? `♥ ${likes.size} историй в избранном` : '♥ 0 историй в избранном';
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const stories = getCurrentStories();
+      currentIndex = (currentIndex + 1) % stories.length;
+      updateUI();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      const stories = getCurrentStories();
+      currentIndex = (currentIndex - 1 + stories.length) % stories.length;
+      updateUI();
+    });
+
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+      const stories = getCurrentStories();
+      currentIndex = Math.floor(Math.random() * stories.length);
+      updateUI();
+    });
+
+    document.getElementById('favoritesBtn').addEventListener('click', () => {
+      favoriteMode = !favoriteMode;
+      currentIndex = 0;
+      document.getElementById('favoritesBtn').classList.toggle('active', favoriteMode);
+      updateUI();
+    });
+
+    document.getElementById('likeBtn').addEventListener('click', () => {
+      const stories = getCurrentStories();
+      const storyIndex = favoriteMode ? Array.from(likes)[currentIndex] : currentIndex;
+      
+      if (likes.has(storyIndex)) {
+        likes.delete(storyIndex);
+      } else {
+        likes.add(storyIndex);
+      }
+      localStorage.setItem('likedStories', JSON.stringify(Array.from(likes)));
+      updateUI();
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const stories = getCurrentStories();
+      const story = stories[currentIndex];
+      const storyIndex = favoriteMode ? Array.from(likes)[currentIndex] : currentIndex;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#f8f5f0';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#d4ccc4';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(60, 60, canvas.width - 120, canvas.height - 120);
+
+      ctx.fillStyle = '#2c2416';
+      ctx.font = 'bold 32px Montserrat, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Истории', 80, 110);
+      
+      ctx.font = '16px Open Sans, sans-serif';
+      ctx.fillStyle = '#8b7d73';
+      ctx.fillText('из которых сочиняется счастливое детство', 80, 135);
+
+      ctx.fillStyle = '#2c2416';
+      ctx.font = '20px Open Sans, sans-serif';
+      ctx.textAlign = 'left';
+      
+      const maxWidth = canvas.width - 160;
+      let y = 200;
+      const words = story.split(' ');
+      let line = '';
+
+      for (const word of words) {
+        const testLine = line + word + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && line !== '') {
+          ctx.fillText(line, 80, y);
+          y += 32;
+          line = word + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, 80, y);
+
+      ctx.fillStyle = '#8b7d73';
+      ctx.font = '14px Open Sans, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${storyIndex + 1}`, canvas.width / 2, canvas.height - 40);
+
+      const link = document.createElement('a');
+      link.href = canvas.toDataURL();
+      link.download = `story-${storyIndex + 1}.png`;
+      link.click();
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
